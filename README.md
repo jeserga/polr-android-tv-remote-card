@@ -447,3 +447,23 @@ channel_shortcuts:
 ```
 
 Use the key from your own TV catalog when configuring another installation. `bun run shots:home` verifies both remote and home buttons, tuning while off, duplicate-request blocking, missing context, errors and mobile/desktop layouts.
+
+## Paired lights on the home summary (2.12.0)
+
+Add `light_panels` to `custom:polr-home-summary-card` to place two lights below the TV in the home grid. An existing light group receives joint actions. An input boolean selects joint or individual control across clients. In individual mode each browser chooses its own panel. Presets send only the requested color temperature, so applying one turns on the target at its stored brightness. Set `kelvin_step` to the device's reporting increment if it rounds temperatures to evenly spaced values starting at its minimum.
+
+```yaml
+type: custom:polr-home-summary-card
+light_panels:
+  title: Paneles del salón
+  group: light.living_room_pair
+  lock: input_boolean.adjust_together
+  panels:
+    - {entity: light.ceiling_a, name: Panel 1}
+    - {entity: light.ceiling_b, name: Panel 2}
+  kelvin_step: 38
+  presets:
+    - {name: Cálido, kelvin: 4000}
+    - {name: Neutra, kelvin: 4900}
+    - {name: Día / Fría, kelvin: 5500}
+```
